@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="en">
+    <meta charset="utf-8" /><meta
+        name="viewport"
+        content="width=device-width,initial-scale=1"
+    />
+    <title>Goodreads · HCI Redesign</title>
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            background: #f9f6f0;
+            color: #1f3d35;
+            font:
+                500 14px/1.6 "Plus Jakarta Sans",
+                Arial,
+                sans-serif;
+        }
+        header,
+        nav,
+        section,
+        .row,
+        .actions,
+        footer {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        header {
+            background: #1f3d35;
+            color: white;
+        }
+        nav,
+        main,
+        footer {
+            width: min(1180px, 92%);
+            margin: auto;
+        }
+        nav {
+            min-height: 80px;
+            gap: 26px;
+        }
+        h1,
+        h2,
+        h3,
+        .logo {
+            font-family: "Libre Baskerville", Georgia, serif;
+            line-height: 1.24;
+            margin: 0;
+        }
+        .logo {
+            font-size: 29px;
+            letter-spacing: -1.6px;
+            margin-right: 16px;
+        }
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+            color: inherit;
+        }
+        button,
+        select {
+            cursor: pointer;
+            background: transparent;
+            border: 1px solid #c4cfc5;
+            border-radius: 40px;
+            padding: 10px 17px;
+            font-weight: 700;
+        }
+        button:hover,
+        select:hover {
+            background: #e2ebe2;
+            color: #1f3d35;
+        }
+        button:active {
+            transform: translateY(1px);
+        }
+        :focus-visible {
+            outline: 3px solid #d68045;
+            outline-offset: 3px;
+        }
+        .plain {
+            border: none;
+            padding: 5px;
+            background: none;
+        }
+        nav button {
+            font-size: 13px;
+            white-space: nowrap;
+        }
+        nav .plain:hover {
+            color: #ffce96;
+            background: none;
+        }
+        .grow {
+            flex: 1;
+        }
+        .search {
+            margin-left: auto;
+            background: #ffffff17;
+            border-radius: 30px;
+            padding: 10px 17px;
+            width: 28%;
+            gap: 8px;
+        }
+        .search input {
+            background: none;
+            border: 0;
+            color: white;
+            width: 100%;
+            min-width: 0;
+        }
+        .search input::placeholder {
+            color: #dae3dd;
+        }
+        kbd {
+            font: 600 12px Arial;
+            border: 1px solid #afc0b6;
+            border-radius: 5px;
+            padding: 2px 6px;
+        }
+        svg {
+            vertical-align: middle;
+        }
+        button svg {
+            margin-right: 6px;
+        }
+        .between,
+        footer {
+            justify-content: space-between;
+        }
+        .crumb {
+            padding: 29px 0;
+            color: #62736a;
+            font-size: 13px;
+        }
+        .label {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.65px;
+            text-transform: uppercase;
+            color: #b45329;
+        }
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 325px;
+            gap: 32px;
+        }
+        section {
+            align-items: flex-start;
+            gap: 36px;
+            padding: 8px 0 35px;
+        }
+        .cover {
+            width: 32%;
+            max-width: 265px;
+            box-shadow:
+                0 17px 23px -10px #192e3977,
+                -3px 2px #f3e5c5,
+                -5px 3px #243943;
+            border-radius: 3px 7px 7px 3px;
+        }
+        h1 {
+            font-size: clamp(32px, 3.45vw, 49px);
+            letter-spacing: -1.7px;
+            margin: 12px 0;
+        }
+        h2 {
+            font-size: 22px;
+        }
+        h3 {
+            font-size: 18px;
+        }
+        .author {
+            font-size: 17px;
+            color: #52675f;
+        }
+        .stars {
+            color: #b45329;
+            letter-spacing: 2px;
+            font-size: 20px;
+        }
+        .rating {
+            margin: 17px 0;
+            gap: 9px;
+        }
+        .faces {
+            display: flex;
+            margin-left: 8px;
+        }
+        .faces i {
+            height: 27px;
+            width: 27px;
+            border-radius: 100%;
+            border: 2px solid #f9f6f0;
+            margin-left: -7px;
+            background:
+                radial-gradient(
+                    circle at 50% 40%,
+                    #ffe0b9 23%,
+                    transparent 25%
+                ),
+                radial-gradient(
+                    circle at 50% 100%,
+                    #b45329 39%,
+                    transparent 42%
+                ),
+                #644234;
+        }
+        .faces i:nth-child(2) {
+            filter: hue-rotate(125deg);
+        }
+        .faces i:last-child {
+            filter: hue-rotate(220deg);
+        }
+        .tags,
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .tag,
+        .badge {
+            background: #e8ece2;
+            border-radius: 30px;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .badge {
+            color: #2f5d50;
+            background: #dfeade;
+        }
+        .actions {
+            margin: 25px 0 13px;
+        }
+        .primary {
+            background: #2f5d50;
+            color: white;
+            border-color: #2f5d50;
+        }
+        .primary:hover {
+            background: #1f3d35;
+            color: white;
+        }
+        .rust {
+            color: #b45329;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: 700;
+        }
+        details {
+            margin-top: 15px;
+            font-size: 13px;
+        }
+        aside,
+        article,
+        dialog {
+            background: #fffefa;
+            border: 1px solid #e3dfd6;
+            border-radius: 20px;
+            padding: 24px;
+        }
+        aside {
+            align-self: start;
+        }
+        aside h2 {
+            margin-bottom: 21px;
+        }
+        .muted,
+        small,
+        footer {
+            color: #64736c;
+            font-size: 13px;
+        }
+        .track {
+            height: 9px;
+            background: #e5ebe4;
+            border-radius: 8px;
+            margin: 14px 0 9px;
+            overflow: hidden;
+        }
+        .track div {
+            background: #2f5d50;
+            height: 100%;
+            transition: width 0.3s;
+        }
+        .wide {
+            width: 100%;
+            margin-top: 18px;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #e2dfd6;
+            margin: 23px 0;
+        }
+        .shortcut {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+        }
+        .shortcut button {
+            padding: 4px;
+            border: none;
+            font-size: 12px;
+        }
+        .shortcut kbd {
+            margin-right: 4px;
+        }
+        .feed {
+            border-top: 1px solid #dadbd0;
+            padding: 25px 0;
+        }
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 18px 0;
+        }
+        .filters button,
+        select {
+            font-size: 12px;
+            padding: 7px 12px;
+        }
+        article {
+            padding: 18px;
+            margin-bottom: 10px;
+            border-radius: 14px;
+        }
+        .icon {
+            display: grid;
+            place-items: center;
+            background: #e8eee5;
+            border-radius: 100%;
+            width: 44px;
+            height: 44px;
+            flex: none;
+        }
+        footer {
+            border-top: 1px solid #dadbd0;
+            padding: 23px 0;
+            flex-wrap: wrap;
+        }
+        dialog {
+            color: inherit;
+            width: min(500px, 94%);
+            max-height: 88vh;
+        }
+        dialog::backdrop {
+            background: #102a25a6;
+        }
+        dialog .row {
+            margin-bottom: 16px;
+        }
+        textarea,
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bbc9c2;
+            border-radius: 10px;
+            background: white;
+            margin: 10px 0;
+        }
+        textarea {
+            min-height: 130px;
+        }
+        .notice {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f3d35;
+            color: white;
+            border-radius: 15px;
+            padding: 15px 22px;
+            width: max-content;
+            max-width: 94%;
+            box-shadow: 0 8px 28px #0002;
+        }
+        .notice button {
+            margin-left: 12px;
+        }
+        .review {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+        .choices button {
+            margin: 4px;
+        }
+        p {
+            margin: 10px 0;
+        }
+        .check {
+            font-size: 13px;
+        }
+        input {
+            accent-color: #2f5d50;
+        }
+        @media (max-width: 1040px) {
+            .layout {
+                grid-template-columns: 1fr 288px;
+                gap: 20px;
+            }
+            section {
+                gap: 21px;
+            }
+            nav {
+                gap: 12px;
+            }
+            .actions button {
+                padding: 9px 12px;
+            }
+        }
+        @media (max-width: 850px) {
+            .layout {
+                display: flex;
+                flex-direction: column;
+            }
+            aside {
+                width: 100%;
+                order: 1;
+            }
+            .feed {
+                order: 2;
+            }
+            section {
+                padding-bottom: 8px;
+            }
+            nav {
+                flex-wrap: wrap;
+                padding: 14px 0;
+            }
+            .search {
+                order: 4;
+                width: 100%;
+            }
+            .logo {
+                margin-right: auto;
+            }
+            .crumb {
+                padding: 18px 0;
+            }
+        }
+        @media (max-width: 590px) {
+            section {
+                display: block;
+            }
+            .cover {
+                display: block;
+                width: 51%;
+                margin: 0 auto 26px;
+            }
+            nav {
+                gap: 6px;
+            }
+            .logo {
+                width: 100%;
+            }
+            nav button {
+                font-size: 12px;
+            }
+            nav button:last-child {
+                margin-left: auto;
+                padding: 7px 10px;
+            }
+            .rating {
+                font-size: 12px;
+            }
+            .stars {
+                font-size: 16px;
+            }
+            .row {
+                gap: 9px;
+            }
+            .actions button {
+                font-size: 12px;
+            }
+            .crumb {
+                font-size: 11px;
+            }
+            h2 {
+                font-size: 19px;
+            }
+        }
+    </style>
+    <header>
+        <nav>
+            <span class="logo">good<b>reads</b></span
+            ><button class="plain" onclick="library()">My Books</button
+            ><button
+                class="plain"
+                onclick="activity.scrollIntoView({ behavior: 'smooth' })"
+            >
+                Community
+            </button>
+            <form
+                class="row search"
+                onsubmit="
+                    event.preventDefault();
+                    library(query.value);
+                "
+            >
+                <svg
+                    width="21"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <circle cx="10" cy="10" r="7" />
+                    <path d="m15 15 6 6" /></svg
+                ><input
+                    id="query"
+                    aria-label="Search books"
+                    placeholder="Search books, authors…"
+                /><kbd>/</kbd>
+            </form>
+            <button onclick="guide()">HCI guide ↗</button>
+        </nav>
+    </header>
+    <main>
+        <div class="row between crumb">
+            <span>My Books　 /　 Book details</span
+            ><button class="plain" onclick="historyLog()">
+                ↶　Revision history
+            </button>
+        </div>
+        <div class="layout">
+            <div style="display: contents">
+                <section>
+                    <svg
+                        class="cover"
+                        viewBox="0 0 300 455"
+                        role="img"
+                        aria-label="The Left Hand of Darkness, illustrated mountain cover"
+                    >
+                        <defs>
+                            <linearGradient id="sky" x2="0" y2="1">
+                                <stop stop-color="#102b43" />
+                                <stop offset=".53" stop-color="#609899" />
+                                <stop offset=".75" stop-color="#f5dab2" />
+                            </linearGradient>
+                            <filter id="grain">
+                                <feTurbulence
+                                    baseFrequency=".58"
+                                    numOctaves="3"
+                                    stitchTiles="stitch"
+                                />
+                            </filter>
+                        </defs>
+                        <path fill="url(#sky)" d="M0 0H300V455H0Z" />
+                        <g id="skyStars" fill="#fff8d9"></g>
+                        <circle cx="190" cy="228" r="56" fill="#f69860" />
+                        <g
+                            font-family="Georgia,serif"
+                            text-anchor="middle"
+                            fill="#fff2cf"
+                        >
+                            <text
+                                x="150"
+                                y="48"
+                                font-size="17"
+                                letter-spacing="5"
+                            >
+                                THE
+                            </text>
+                            <text
+                                x="150"
+                                y="89"
+                                font-size="42"
+                                textLength="266"
+                                lengthAdjust="spacingAndGlyphs"
+                            >
+                                LEFT HAND
+                            </text>
+                            <text
+                                x="150"
+                                y="114"
+                                font-size="16"
+                                letter-spacing="5"
+                            >
+                                OF
+                            </text>
+                            <text
+                                x="150"
+                                y="156"
+                                font-size="43"
+                                textLength="266"
+                                lengthAdjust="spacingAndGlyphs"
+                            >
+                                DARKNESS
+                            </text>
+                        </g>
+                        <path
+                            fill="#f5ecce"
+                            d="M0 206L44 239 97 185 131 237 147 232 181 265 245 211 300 260V400H0"
+                        />
+                        <path
+                            fill="#477d86"
+                            d="M0 220L42 249 97 185 67 249 91 233 77 265 117 251 98 279 165 266 180 277 245 211 220 263 254 236 300 266V380H0"
+                        />
+                        <path
+                            fill="#18445a"
+                            d="M0 238L42 262 59 255 121 305 159 290 185 302 250 261 262 268 300 231V400H0"
+                        />
+                        <path
+                            fill="#b7d7cd"
+                            d="M0 298Q94 328 157 310T300 288V400H0"
+                        />
+                        <path
+                            fill="#fff0d4"
+                            d="M0 321Q88 298 174 333T300 312V400H0"
+                        />
+                        <path
+                            fill="#0c293b"
+                            d="M0 324Q98 369 163 354T300 319V455H0"
+                        />
+                        <circle cx="146" cy="317" r="5" fill="#122b39" />
+                        <path
+                            fill="#122b39"
+                            d="M141 321L150 320 158 347 151 346 152 360H148L145 346 142 360H138L139 345 133 346Z"
+                        />
+                        <path
+                            fill="#d9572a"
+                            d="M140 320L152 319 150 324 130 325 113 318Z"
+                        />
+                        <text
+                            x="150"
+                            y="422"
+                            text-anchor="middle"
+                            fill="#fff2cf"
+                            font-family="Georgia"
+                            font-size="23"
+                            letter-spacing="2"
+                        >
+                            URSULA K. LE GUIN
+                        </text>
+                        <path
+                            filter="url(#grain)"
+                            opacity=".16"
+                            d="M0 0H300V455H0Z"
+                        />
+                    </svg>
+                    <div class="grow">
+                        <div class="row">
+                            <span class="badge" id="statusBadge"></span>
+                        </div>
+                        <h1>The Left Hand<br />of Darkness</h1>
+                        <div class="author">by Ursula K. Le Guin</div>
+                        <div class="row rating">
+                            <span class="stars">★★★★☆</span><b>4.08</b
+                            ><span class="faces"><i></i><i></i><i></i></span>3
+                            friends read
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Sci-Fi</span
+                            ><span class="tag">Fantasy</span
+                            ><span class="tag">Classics</span>
+                        </div>
+                        <div class="actions">
+                            <button class="primary" onclick="shelves()">
+                                ＋ Log to Shelf</button
+                            ><button id="rate" onclick="rating()"></button
+                            ><button onclick="pins()">Shelves</button>
+                        </div>
+                        <button
+                            class="plain rust"
+                            onclick="review()"
+                            id="reviewBtn"
+                        >
+                            ✎　Write a review
+                        </button>
+                        <details>
+                            <summary>Book details & editions</summary>
+                            <p>300 pages · Demo edition</p>
+                            ISBN, printing history and formats are unavailable
+                            in this prototype.
+                        </details>
+                    </div>
+                </section>
+            </div>
+            <aside>
+                <h2>Reading progress</h2>
+                <div class="row between">
+                    <b id="pages"></b><strong id="percent"></strong>
+                </div>
+                <div class="track"><div id="fill"></div></div>
+                <div class="muted" id="pace"></div>
+                <button class="primary wide" onclick="progressForm()">
+                    Update progress
+                </button>
+                <hr />
+                <div class="row between">
+                    <h3>Quick shelf</h3>
+                    <button class="plain rust" onclick="pins()">
+                        Pinned (3)
+                    </button>
+                </div>
+                <div class="shortcut">
+                    <button onclick="move(0)"><kbd>W</kbd>Want</button
+                    ><button onclick="move(1)"><kbd>R</kbd>Reading</button
+                    ><button onclick="move(2)"><kbd>D</kbd>Done</button>
+                </div>
+                <hr />
+                <div class="row between">
+                    <b>Reading Challenge</b><b id="challenge"></b>
+                </div>
+                <div class="track"><div id="goal"></div></div>
+                <small>Books read this year</small>
+            </aside>
+            <div class="feed" id="activity">
+                <div class="row between">
+                    <h2>Community updates</h2>
+                    <label class="check"
+                        ><input
+                            type="checkbox"
+                            id="mute"
+                            onchange="preferences()"
+                        />
+                        Hide spoilers</label
+                    >
+                </div>
+                <div class="filters" id="filters"></div>
+                <div id="updates"></div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <span
+            >GOODREADS HCI REDESIGN<br />Sajaa Saleh Ghazal (5173) · Nour Alhuda
+            Hussain (4983)</span
+        ><span
+            >Interactive prototype · Saved on this device
+            <button class="plain rust" onclick="resetDemo()">
+                Reset demo
+            </button></span
+        >
+    </footer>
+    <dialog id="modal">
+        <div class="row between">
+            <h2 id="heading"></h2>
+            <button class="plain" aria-label="Close" onclick="modal.close()">
+                ✕
+            </button>
+        </div>
+        <div id="bodyContent"></div>
+    </dialog>
+    <div class="notice" id="toast" role="status" hidden></div>
+    <script>
+        const rules = [
+            [
+                "Rule 1, Strive for Consistency",
+                "BEFORE: Mixed controls & fragmented shell",
+                'Mockup: goodreads.com \u00b7 Legacy Book Header \u00b7 3 button styles. "The Left Hand of Darkness". Want to Read, Rate Book, Edit Shelves',
+                "Sharp 3px shelves, rounded review boxes, and underlined links break visual syntax across book and profile views.",
+                "Audit: Split grammar forces re-parsing. Fix: Unified token bar.",
+                "AFTER: Unified token system & action bar",
+                "Mockup: Book Action Bar \u00b7 Design System v2 \u00b7 100% tokenized. Log to Shelf, Rate 4.0\u2605, Shelves",
+                "Consistent pill geometry, editorial serif titles, and forest-cream contrast mirror the feed, search, and profile shells.",
+                "Audit: Shared states and focus rings. Fix: Muscle-memory parity.",
+            ],
+            [
+                "Rule 2, Enable Frequent Shortcuts",
+                "BEFORE: Modal cascades & no accelerators",
+                "Mockup: Edit My Shelves Dialog. Checkboxes: favorites, sci-fi, 2026-tbr, translated, library-hold, audiobooks. 4+ clicks + reload to Save",
+                "Every shelf change goes through a dialog, a checklist and a page reload.",
+                "Audit: Repetitive pointer travel. Fix: Hotkeys and pinned shelves.",
+                "AFTER: Hotkey strip & pinned shelves",
+                "Mockup: Quick Shelf Command Strip. W Want, R Reading, D Done, / Search, Pinned (3). 1-key assign + auto-sync",
+                "One key assigns a shelf, and pinned shelves stay within reach.",
+                "Audit: Zero novice clutter. Fix: Fast batch triage.",
+            ],
+            [
+                "Rule 3, Offer Informative Feedback",
+                "BEFORE: Silent mutations & stale bars",
+                "Mockup: Update Reading Progress. Page: 142, Save. No delta indicator, no timestamp, and no confirmation after submit.",
+                "Users re-click to verify whether their update persisted.",
+                "Audit: Unclear sync state. Fix: Live deltas and pace.",
+                "AFTER: Live delta toast & pace bar",
+                "Mockup: Synced \u00b7 Page 142 of 300, +18%, progress bar. 47% complete \u00b7 ~5 days left at 32 pages/day. Shared to Reading log.",
+                "Progress is quantified and confirmed the moment it is saved.",
+                "Audit: Quantified progress bar. Fix: Immediate receipts.",
+            ],
+            [
+                "Rule 4, Design Dialogs for Closure",
+                "BEFORE: Abrupt redirects & no receipt",
+                'Mockup: Review Form. "Your review text\u2026", Submit, jumps to top of book page',
+                "Posts text and jumps straight back to the top of the book page with zero summary card. Reading Challenge counter stays unacknowledged.",
+                "Audit: Missing completion cue. Fix: Milestone receipt card.",
+                "AFTER: Milestone receipt & next actions",
+                "Mockup: Review Published \u00b7 Challenge 14/24. Shelf: Read \u00b7 Rating: 4.0\u2605. Visibility: Friends & Followers. 180-word review saved. View Entry, Pick Next Book",
+                "A summary card closes the task and offers the next step.",
+                "Audit: Clear loop closure. Fix: Guided follow-up actions.",
+            ],
+            [
+                "Rule 5, Prevent Errors",
+                "BEFORE: Split hit targets & raw spoilers",
+                "Mockup: Want to Read split button. Page: 999 of 300. No validation on page bounds.",
+                "Adjacent targets trigger unintended shelf switches; review boxes lack spoiler warnings before publish.",
+                "Audit: Slip-prone split buttons. Fix: Bounds and spoiler guards.",
+                "AFTER: Guarded controls & inline checks",
+                "Mockup: Log to Shelf, Spoiler Guard On, Page: 300 of 300. Safe defaults prevent accidental shelf wipes.",
+                "Input clamps to 1\u2013300 pages automatically and highlights potential plot reveals prior to posting.",
+                "Audit: Decoupled primary target. Fix: Proactive validation.",
+            ],
+            [
+                "Rule 6, Permit Easy Reversal",
+                "BEFORE: Buried history & no undo",
+                "Mockup: Shelf Status: Read (Updated). No snackbar undo. Previous dates are lost. Open full edit table",
+                "Overwriting a shelf or clearing a rating offers no snackbar undo; previous dates are lost. Requires opening full edit table to recover.",
+                "Audit: Destructive feel. Fix: Snackbar undo and history.",
+                "AFTER: One-click undo & snapshot log",
+                'Mockup: "Moved to Read" toast with Undo. 10-second reversible state window.',
+                "Restores Want-to-Read shelf, 4.0\u2605 rating, and prior notes in one click \u00b7 Revision history kept.",
+                "Audit: Instant rollback. Fix: Confident shelf curation.",
+            ],
+            [
+                "Rule 7, Support Internal Control",
+                "BEFORE: Algorithmic feed & ad noise",
+                "Mockup: Home Updates (Locked Order). Sponsored promo, Listicle, Friend update",
+                "Sponsored promos, listicles, and friend updates are interleaved with no sort or mute controls. Readers cannot pin shelves or hide spoilers.",
+                "Audit: Opaque feed order. Fix: Switchable lenses.",
+                "AFTER: Custom lenses & privacy toggles",
+                "Mockup: Your lenses: Friends, Sci-Fi, Chronological. User-initiated ranking over forced feeds.",
+                "Filter by shelf, mute spoiler threads, and save default feed lenses per reading mood.",
+                "Audit: Reader autonomy. Fix: Saved mood filters.",
+            ],
+            [
+                "Rule 8, Reduce Short-Term Memory Load",
+                "BEFORE: Unranked metadata & tab hopping",
+                "Mockup: ISBN-13, 17 genres, 4 edition links, Ads. High cognitive switching during book selection.",
+                "Readers must recall prior ratings, shelf tags, and friend overlap while comparing editions.",
+                "Audit: Tab-hopping recall. Fix: Progressive disclosure.",
+                "AFTER: Scannable cover card & context",
+                "Mockup: 4.08\u2605, Want-to-Read, 3 friends read. Recognition replaces recall at a glance.",
+                "Top 3 genres and personal shelf badge stay visible; ISBN, printing history, and formats collapse.",
+                "Audit: Inline social proof. Fix: Calm cover summary.",
+            ],
+        ];
+        for (let i = 0; i < 90; i++)
+            skyStars.innerHTML +=
+                '<circle cx="' +
+                ((i * 79) % 300) +
+                '" cy="' +
+                ((i * i * 7) % 222) +
+                '" r="' +
+                (0.35 + (i % 4) * 0.21) +
+                '"/>';
+        const names = ["Want-to-Read", "Reading", "Read"],
+            tags = ["favorites", "sci-fi", "2026-tbr"],
+            lenses = ["Friends", "Sci-Fi", "Chronological"],
+            key = "goodreadsHciV1";
+        const initial = {
+            shelf: 0,
+            page: 142,
+            stars: 4,
+            pinned: [],
+            text: "",
+            guard: true,
+            published: false,
+        };
+        let book = structuredClone(initial),
+            revisions = [],
+            lens = 0,
+            hide = true,
+            timeoutId,
+            local = true;
+        try {
+            const saved = JSON.parse(localStorage.getItem(key));
+            if (saved) ({ book, revisions, lens, hide } = saved);
+        } catch {
+            local = false;
+        }
+        function save() {
+            try {
+                localStorage.setItem(
+                    key,
+                    JSON.stringify({ book, revisions, lens, hide }),
+                );
+            } catch {
+                local = false;
+            }
+            render();
+        }
+        function show(title, html) {
+            heading.textContent = title;
+            bodyContent.innerHTML = html;
+            if (!modal.open) modal.showModal();
+        }
+        function message(text, undo = false) {
+            clearTimeout(timeoutId);
+            toast.textContent = text;
+            if (undo)
+                toast.insertAdjacentHTML(
+                    "beforeend",
+                    '<button onclick="restore(0)">Undo</button>',
+                );
+            toast.hidden = false;
+            timeoutId = setTimeout(() => (toast.hidden = true), 10000);
+        }
+        function change(values, title) {
+            revisions.unshift({
+                book,
+                title,
+                date: new Date().toLocaleString(),
+            });
+            book = { ...book, ...values };
+            modal.close();
+            save();
+            message(title, true);
+        }
+        function restore(i) {
+            change(revisions[i].book, "Previous version restored");
+            toast.hidden = true;
+        }
+        function historyLog() {
+            show(
+                "Revision history",
+                revisions
+                    .map(
+                        ({ book: b, title, date }, i) =>
+                            `<p><b>${title}</b><br><small>${date}</small></p>Before · ${names[b.shelf]} · ${b.stars}★ · Page ${b.page}<button class="wide" onclick="restore(${i})">Restore previous version</button><hr>`,
+                    )
+                    .join("") || "Your changes will appear here.",
+            );
+        }
+        function render() {
+            statusBadge.textContent = "✓  " + names[book.shelf];
+            rate.textContent = book.stars
+                ? "Rate " + book.stars.toFixed(1) + "★"
+                : "☆ Rate";
+            reviewBtn.textContent = book.published
+                ? "✎　Edit review"
+                : "✎　Write a review";
+            pages.textContent = "Page " + book.page + " of 300";
+            percent.textContent = Math.round(book.page / 3) + "%";
+            fill.style.width = percent.textContent;
+            pace.textContent =
+                book.page === 300
+                    ? "Complete"
+                    : "~" +
+                      Math.ceil((300 - book.page) / 32) +
+                      " days left at 32 pages/day";
+            const count = 14;
+            challenge.textContent = count + "/24";
+            goal.style.width = (count / 24) * 100 + "%";
+            mute.checked = hide;
+            filters.innerHTML =
+                lenses
+                    .map(
+                        (l, i) =>
+                            `<button aria-pressed="${i === lens}" class="${i === lens ? "primary" : ""}" onclick="preferences(${i})">${l}</button>`,
+                    )
+                    .join("") +
+                `<select aria-label="Filter by shelf" onchange="filterShelf=this.value;render()"><option value="">All shelves</option>${names.map((n) => `<option ${filterShelf === n ? "selected" : ""}>${n}</option>`).join("")}</select>`;
+            let rows = [
+                ["♧", "3 friends read", "The Left Hand of Darkness", "Read"],
+                [
+                    "✦",
+                    "Sci-Fi discussion",
+                    "Spoiler thread · The ending",
+                    "Read",
+                ],
+                [
+                    "✓",
+                    "Your reading log",
+                    "Page " + book.page + " of 300",
+                    names[book.shelf],
+                ],
+            ];
+            if (lens === 0) rows.pop();
+            if (lens === 1) rows.shift();
+            if (lens === 2) rows.reverse();
+            updates.innerHTML =
+                rows
+                    .filter(
+                        (r) =>
+                            (!hide || r[0] !== "✦") &&
+                            (!filterShelf || filterShelf === r[3]),
+                    )
+                    .map(
+                        (r) =>
+                            `<article class="row"><div class="icon">${r[0]}</div><div class="grow"><b>${r[1]}</b><div class="muted">${r[2]}</div></div><span class="tag">${r[3]}</span></article>`,
+                    )
+                    .join("") || "No updates match these filters.";
+            if (
+                book.published &&
+                lens !== 0 &&
+                (!hide || !book.guard) &&
+                (!filterShelf || filterShelf === "Read")
+            )
+                updates.insertAdjacentHTML(
+                    "afterbegin",
+                    '<button onclick="entry()">View your review</button>',
+                );
+            if (!local)
+                document.querySelector(
+                    "footer span:last-child",
+                ).firstChild.textContent = "Session only · ";
+        }
+        let filterShelf = "";
+        render();
+        function preferences(i = lens) {
+            lens = i;
+            hide = mute.checked;
+            save();
+        }
+        function library(q = "") {
+            const match =
+                "the left hand of darkness ursula k. le guin".includes(
+                    q.trim().toLowerCase(),
+                );
+            show(
+                "My Books",
+                match
+                    ? `<small>One-book prototype</small><button class="wide" onclick="modal.close();window.scrollTo(0,0)">The Left Hand of Darkness<br>${names[book.shelf]} · ${book.stars}★</button>`
+                    : "No match. Try “Darkness” or “Le Guin”.",
+            );
+        }
+        function shelves() {
+            show(
+                "Log to Shelf",
+                names
+                    .map(
+                        (n, i) =>
+                            `<button class="wide ${book.shelf === i ? "primary" : ""}" onclick="move(${i})">${n}</button>`,
+                    )
+                    .join(""),
+            );
+        }
+        function move(i) {
+            change({ shelf: i }, "Moved to " + names[i]);
+        }
+        function pins() {
+            show(
+                "Pinned shelves",
+                tags
+                    .map(
+                        (t, i) =>
+                            `<button class="wide ${book.pinned.includes(t) ? "primary" : ""}" onclick="togglePin(${i})">${book.pinned.includes(t) ? "✓ " : "＋ "}${t}</button>`,
+                    )
+                    .join(""),
+            );
+        }
+        function togglePin(i) {
+            let t = tags[i],
+                has = book.pinned.includes(t);
+            change(
+                {
+                    pinned: has
+                        ? book.pinned.filter((v) => v !== t)
+                        : [...book.pinned, t],
+                },
+                (has ? "Removed from " : "Added to ") + t,
+            );
+        }
+        function rating() {
+            show(
+                "Rate this book",
+                '<div class="choices">' +
+                    [1, 2, 3, 4, 5, 0]
+                        .map(
+                            (i) =>
+                                `<button onclick="change({stars:${i}},'Rating updated')">${i ? i + "★" : "Clear rating"}</button>`,
+                        )
+                        .join("") +
+                    "</div>",
+            );
+        }
+        function progressForm() {
+            show(
+                "Update reading progress",
+                `<form onsubmit="event.preventDefault();updatePage()"><label>Page (1–300)<input required type="number" id="pageField" value="${book.page}" oninput="bound()"></label><small id="hint"></small><button class="primary wide">Save progress</button></form>`,
+            );
+            pageField.select();
+        }
+        function bound() {
+            if (!pageField.value) return;
+            let n = +pageField.value;
+            pageField.value = Math.min(300, Math.max(1, Math.round(n)));
+            hint.textContent =
+                n !== +pageField.value
+                    ? "Adjusted to page " + pageField.value
+                    : "";
+        }
+        function updatePage() {
+            bound();
+            let page = +pageField.value,
+                delta = Math.round((page - book.page) / 3);
+            change(
+                { page, shelf: page === 300 ? 2 : 1 },
+                (local ? "Synced locally" : "Updated") +
+                    " · Page " +
+                    page +
+                    " of 300 · " +
+                    (delta >= 0 ? "+" : "") +
+                    delta +
+                    "% · Shared to Reading log",
+            );
+        }
+        function review() {
+            show(
+                "Write a review",
+                `<form onsubmit="event.preventDefault();publish()"><label>Your review<textarea required id="draft" placeholder="Your review text…" oninput="checkDraft()"></textarea></label><label><input id="guard" type="checkbox" ${book.guard ? "checked" : ""} onchange="checkDraft()"> Spoiler Guard</label><p class="rust" id="warning"></p><small>Friends & Followers · Demo only</small><button class="primary wide">Publish review</button></form>`,
+            );
+            draft.value = book.text;
+            checkDraft();
+        }
+        function checkDraft() {
+            draft.setCustomValidity(
+                draft.value.trim() ? "" : "Write a review first.",
+            );
+            warning.textContent =
+                /\b(ending|dies|death|twist|killer|spoiler|reveals?)\b/i.test(
+                    draft.value,
+                )
+                    ? guard.checked
+                        ? "Possible plot reveal. This review will be hidden behind a spoiler warning."
+                        : "Possible plot reveal. Consider enabling Spoiler Guard."
+                    : "";
+        }
+        function publish() {
+            checkDraft();
+            if (!draft.reportValidity()) return;
+            change(
+                {
+                    text: draft.value.trim(),
+                    guard: guard.checked,
+                    published: true,
+                    shelf: 2,
+                    page: 300,
+                },
+                "Review Published",
+            );
+            show(
+                "Review Published",
+                `<span class="badge">Challenge 14/24</span><p>Shelf: Read · Rating: ${book.stars.toFixed(1)}★</p>Visibility: Friends & Followers<p>${book.text.split(/\s+/).length}-word review saved.</p><button class="primary wide" onclick="entry()">View Entry</button><button class="wide" onclick="modal.close()">Done</button><button class="plain wide" onclick="restore(0)">Undo</button>`,
+            );
+        }
+        function entry() {
+            show(
+                "Your review",
+                (book.guard
+                    ? '<details><summary>Show spoilers</summary><p class="review"></p></details>'
+                    : '<p class="review"></p>') +
+                    '<button class="wide" onclick="review()">Edit review</button>',
+            );
+            document.querySelector(".review").textContent = book.text;
+        }
+        function resetDemo() {
+            show(
+                "Reset demo?",
+                "Clear this prototype’s local changes and history?<button class=\"wide\" onclick=\"book=structuredClone(initial);revisions=[];lens=0;hide=true;filterShelf='';query.value='';save();modal.close();message('Demo reset')\">Reset demo</button>",
+            );
+        }
+        function guide(i = 0) {
+            const r = rules[i];
+            show(
+                "HCI REDESIGN — PART II",
+                `<h3>Goodreads: Before & After</h3><p>Visual-first overhaul mapped to Shneiderman’s Eight Golden Rules</p><small>Sajaa Saleh Ghazal (5173) · Nour Alhuda Hussain (4983)</small><hr><h3>${r[0]}</h3>${[1, 5].map((j) => `<p><b class="${j === 1 ? "rust" : ""}">${r[j]}</b></p><article>${r[j + 1]}</article><p>${r[j + 2]}</p><small>${r[j + 3]}</small>`).join("")}<div class="actions"><button onclick="guide(${(i + 7) % 8})">← Previous</button><button class="primary" onclick="guide(${(i + 1) % 8})">Next rule →</button></div><details><summary>Measured Impact · Presentation figures</summary>Original Goodreads: 45%<br>Redesigned Goodreads: 88%<br>−50% clicks needed to shelve and rate a book</details>`,
+            );
+            modal.scrollTop = 0;
+        }
+        document.addEventListener("keydown", (e) => {
+            if (
+                modal.open ||
+                e.repeat ||
+                e.ctrlKey ||
+                e.metaKey ||
+                e.altKey ||
+                /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)
+            )
+                return;
+            const k = e.key.toLowerCase();
+            if (k === "/") {
+                e.preventDefault();
+                query.focus();
+            } else if (["w", "r", "d"].includes(k))
+                move(["w", "r", "d"].indexOf(k));
+        });
+    </script>
+</html>
